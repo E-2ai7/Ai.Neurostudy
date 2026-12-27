@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ai.neurostudy — Explainer Reel</title>
+  <style>
+    :root {
+      --bg: #FFF7FA;
+      --card: #FFFFFF;
+      --pink-soft: #FCE5EF;
+      --pink-border: #F3C3D9;
+      --accent: #9E4770;
+      --accent-2: #D47CA4;
+      --ink: #2A2327;
+      --muted: #6D5E66;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #FFEFF6 0%, var(--bg) 65%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .reel-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(158, 71, 112, 0.14);
+    }
+
+    .top-bar {
+      padding: 12px 14px 8px;
+      background: var(--pink-soft);
+      border-bottom: 1px solid var(--pink-border);
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .seg {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(158, 71, 112, 0.18);
+      overflow: hidden;
+    }
+
+    .seg > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .brand-tag {
+      font-weight: 800;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .btn-group { display: flex; gap: 6px; }
+
+    button.ctrl {
+      border: 1px solid var(--pink-border);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.ctrl.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .stage {
+      position: relative;
+      min-height: 500px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F9 100%);
+    }
+
+    .scene {
+      display: none;
+      animation: sceneIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .scene.active { display: block; }
+
+    @keyframes sceneIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .step-pill {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--accent);
+      border: 1px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      color: var(--accent);
+      line-height: 1.35;
+    }
+
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.35rem; }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .ui-mock {
+      background: #fff;
+      border: 1px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+      box-shadow: 0 8px 20px rgba(158, 71, 112, 0.06);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--pink-soft);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      animation: pop 1.8s ease-in-out infinite;
+    }
+
+    .chip:nth-child(2) { animation-delay: 0.25s; }
+    .chip:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .timer-demo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--pink-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .timer-demo span:last-child {
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .outro-scene {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .sticker-wrap {
+      width: 175px;
+      height: 175px;
+      margin: 0 auto 14px;
+      border-radius: 36px;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(158, 71, 112, 0.16);
+      animation: stickerBounce 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes stickerBounce {
+      0% { transform: translateY(0) rotate(-3deg) scale(1); }
+      100% { transform: translateY(-10px) rotate(3deg) scale(1.04); }
+    }
+
+    .dance-cat {
+      width: 138px;
+      height: 138px;
+      transform-origin: 50% 80%;
+      animation: danceWiggle 0.65s ease-in-out infinite alternate;
+    }
+
+    .arm-l { transform-origin: 36px 74px; animation: waveL 0.45s ease-in-out infinite alternate; }
+    .arm-r { transform-origin: 84px 74px; animation: waveR 0.45s ease-in-out infinite alternate; }
+
+    @keyframes danceWiggle {
+      from { transform: rotate(-5deg); }
+      to { transform: rotate(5deg); }
+    }
+
+    @keyframes waveL {
+      from { transform: rotate(-28deg); }
+      to { transform: rotate(22deg); }
+    }
+
+    @keyframes waveR {
+      from { transform: rotate(28deg); }
+      to { transform: rotate(-22deg); }
+    }
+
+    .thanks-en {
+      direction: ltr;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0 4px;
+    }
+
+    .creator-name {
+      direction: ltr;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cat-greet {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .caption-bar {
+      background: var(--pink-soft);
+      border-top: 1px solid var(--pink-border);
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-align: center;
+      min-height: 52px;
+      display: grid;
+      place-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="reel-shell">
+    <div class="top-bar">
+      <div class="progress-row" id="progressRow">
+        <div class="seg"><i></i></div>
+        <div class="seg"><i></i></div>
+        <div class="seg"><i></i></div>
+        <div class="seg"><i></i></div>
+        <div class="seg"><i></i></div>
+      </div>
+      <div class="controls-row">
+        <span class="brand-tag">ai.neurostudy</span>
+        <div class="btn-group">
+          <button class="ctrl active" id="playBtn" type="button">Pause</button>
+          <button class="ctrl" id="replayBtn" type="button">Replay</button>
+          <button class="ctrl" id="langBtn" type="button">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <section class="scene active" data-caption="أهلاً بكم — هذا فيديو يشرح فكرة ai.neurostudy وشلون يشتغل.">
+        <span class="step-pill" data-ar="01 • الفكرة" data-en="01 • The Idea">01 • الفكرة</span>
+        <h1 data-ar="شلون جت فكرة ai.neurostudy؟" data-en="How did ai.neurostudy start?">شلون جت فكرة ai.neurostudy؟</h1>
+        <p data-ar="بدل تضييع الملفات والروابط بين الكروبات، صممت مساحة هادئة تجمع الدراسة والذكاء الاصطناعي والروبوت بمكان واحد." data-en="Instead of losing files across chats, I built a calm space for programming, AI, and robotics in one place.">
+          بدل تضييع الملفات والروابط بين الكروبات، صممت مساحة هادئة تجمع الدراسة والذكاء الاصطناعي والروبوت بمكان واحد.
+        </p>
+        <div class="ui-mock">
+          <div class="chips">
+            <span class="chip">Baby Pink & White</span>
+            <span class="chip">AI & Robotics</span>
+            <span class="chip">Zero Clutter</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" data-caption="شلون سويته؟ قسمته تبويبات واضحة بدل ملزمة جامدة.">
+        <span class="step-pill" data-ar="02 • البناء" data-en="02 • How I Built It">02 • البناء</span>
+        <h2 data-ar="شلون سويته ورتبته؟" data-en="How did I build & structure it?">شلون سويته ورتبته؟</h2>
+        <p data-ar="بنيته بواجهة ويب خفيفة تشتغل مباشرة من المتصفح، مقسّمة إلى تبويبات أساسيات البرمجة والذكاء الاصطناعي والروبوت." data-en="I structured it as a clean web app with focused tabs for Programming Basics and AI & Robotics.">
+          بنيته بواجهة ويب خفيفة تشتغل مباشرة من المتصفح، مقسّمة إلى تبويبات أساسيات البرمجة والذكاء الاصطناعي والروبوت.
+        </p>
+        <div class="ui-mock">
+          <strong style="color:var(--accent)">Tabs:</strong>
+          <p style="margin:6px 0 0;font-size:0.9rem;">Files • Summaries • Mind Maps • Quizzes</p>
+        </div>
+      </section>
+
+      <section class="scene" data-caption="شلون خليته يضبط التركيز؟ ضفت مؤقت جلسات مدمج.">
+        <span class="step-pill" data-ar="03 • المؤقت" data-en="03 • Focus Timer">03 • المؤقت</span>
+        <h2 data-ar="شلون خليته يساعد بالدراسة؟" data-en="How does it keep you focused?">شلون خليته يساعد بالدراسة؟</h2>
+        <p data-ar="أضفت مؤقت جلسات (25 أو 50 دقيقة) حتى الطالب يشتغل بتركيز ويرتاح بالوقت الصح بدون إرهاق." data-en="An integrated 25/50-minute focus timer keeps study sessions structured without burnout.">
+          أضفت مؤقت جلسات (25 أو 50 دقيقة) حتى الطالب يشتغل بتركيز ويرتاح بالوقت الصح بدون إرهاق.
+        </p>
+        <div class="timer-demo">
+          <span>FOCUS SESSION</span>
+          <span id="demoClock">25:00</span>
+        </div>
+      </section>
+
+      <section class="scene" data-caption="شلون تسويه أنت؟ ترفع index.html على GitHub Pages وتفعّله.">
+        <span class="step-pill" data-ar="04 • التطبيق" data-en="04 • How to Make It">04 • التطبيق</span>
+        <h2 data-ar="شلون تسوي هذا التطبيق؟" data-en="How can you make this app?">شلون تسوي هذا التطبيق؟</h2>
+        <p data-ar="تفتح مستودع جديد على GitHub، ترفع ملف index.html، وتفعّل GitHub Pages — يصير عندك رابط مباشر من الفون." data-en="Create a GitHub repo, upload index.html, enable GitHub Pages, and share your live link.">
+          تفتح مستودع جديد على GitHub، ترفع ملف index.html، وتفعّل GitHub Pages — يصير عندك رابط مباشر من الفون.
+        </p>
+        <div class="ui-mock">
+          <code style="color:var(--accent);font-size:0.85rem;">Repo → index.html → Settings → Pages</code>
+        </div>
+      </section>
+
+      <section class="scene outro-scene" data-caption="Thank you for listening to the presentation — Eilaf Mohammed">
+        <div class="sticker-wrap" aria-hidden="true">
+          <svg class="dance-cat" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g class="arm-l">
+              <path d="M36 74 Q18 58 22 40" stroke="#9E4770" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="22" cy="40" r="6" fill="#FCE5EF" stroke="#9E4770" stroke-width="2.5"/>
+            </g>
+            <g class="arm-r">
+              <path d="M84 74 Q102 58 98 40" stroke="#9E4770" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="98" cy="40" r="6" fill="#FCE5EF" stroke="#9E4770" stroke-width="2.5"/>
+            </g>
+            <ellipse cx="60" cy="80" rx="25" ry="22" fill="#FCE0EC" stroke="#9E4770" stroke-width="3"/>
+            <circle cx="60" cy="48" r="23" fill="#FFF0F6" stroke="#9E4770" stroke-width="3"/>
+            <path d="M41 34 L35 14 L53 27 Z" fill="#F6C5DA" stroke="#9E4770" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M79 34 L85 14 L67 27 Z" fill="#F6C5DA" stroke="#9E4770" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="51" cy="47" r="3.5" fill="#2A2428"/>
+            <circle cx="69" cy="47" r="3.5" fill="#2A2428"/>
+            <circle cx="44" cy="54" r="4" fill="#F3A8C8" opacity="0.75"/>
+            <circle cx="76" cy="54" r="4" fill="#F3A8C8" opacity="0.75"/>
+            <path d="M54 60 Q60 66 66 60" stroke="#9E4770" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="thanks-en">Thank you for listening to the presentation</div>
+        <div class="creator-name">Eilaf Mohammed • ai.neurostudy</div>
+        <div class="cat-greet" data-ar="مياو! أهلاً وسهلاً بالجميع 🐾" data-en="Meow! Hello everyone 🐾">مياو! أهلاً وسهلاً بالجميع 🐾</div>
+      </section>
+    </div>
+
+    <div class="caption-bar" id="captionBar">أهلاً بكم — هذا فيديو يشرح فكرة ai.neurostudy وشلون يشتغل.</div>
+  </div>
+
+  <script>
+    const scenes = Array.from(document.querySelectorAll(".scene"));
+    const bars = Array.from(document.querySelectorAll(".seg > i"));
+    const captionBar = document.getElementById("captionBar");
+    const playBtn = document.getElementById("playBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const langBtn = document.getElementById("langBtn");
+
+    const SCENE_DURATION = 4200;
+    let idx = 0;
+    let elapsed = 0;
+    let playing = true;
+    let isEnglish = false;
+    let lastTs = performance.now();
+
+    function applyLanguage() {
+      document.documentElement.lang = isEnglish ? "en" : "ar";
+      document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+      langBtn.textContent = isEnglish ? "AR" : "EN";
+
+      document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+        el.textContent = isEnglish ? el.dataset.en : el.dataset.ar;
+      });
+
+      const captionsAr = [
+        "أهلاً بكم — هذا فيديو يشرح فكرة ai.neurostudy وشلون يشتغل.",
+        "شلون سويته؟ قسمته تبويبات واضحة بدل ملزمة جامدة.",
+        "شلون خليته يضبط التركيز؟ ضفت مؤقت جلسات مدمج.",
+        "شلون تسويه أنت؟ ترفع index.html على GitHub Pages وتفعّله.",
+        "Thank you for listening to the presentation — Eilaf Mohammed"
+      ];
+      const captionsEn = [
+        "Welcome — how ai.neurostudy started and what it solves.",
+        "How I built it — clean tabs instead of a static handout.",
+        "How it keeps focus — built-in 25/50-minute study timer.",
+        "How to make it — upload index.html to GitHub Pages.",
+        "Thank you for listening to the presentation — Eilaf Mohammed"
+      ];
+      captionBar.textContent = isEnglish ? captionsEn[idx] : captionsAr[idx];
+    }
+
+    function showScene(i) {
+      idx = i;
+      scenes.forEach((s, k) => s.classList.toggle("active", k === idx));
+      bars.forEach((b, k) => {
+        b.style.width = k < idx ? "100%" : "0%";
+      });
+      applyLanguage();
+    }
+
+    function tick(now) {
+      const dt = now - lastTs;
+      lastTs = now;
+
+      if (playing) {
+        elapsed += dt;
+        const pct = Math.min(100, (elapsed / SCENE_DURATION) * 100);
+        bars[idx].style.width = `${pct}%`;
+
+        if (elapsed >= SCENE_DURATION) {
+          elapsed = 0;
+          if (idx < scenes.length - 1) {
+            showScene(idx + 1);
+          } else {
+            playing = false;
+            playBtn.textContent = "Play";
+            playBtn.classList.remove("active");
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "Pause" : "Play";
+      playBtn.classList.toggle("active", playing);
+      lastTs = performance.now();
+    });
+
+    replayBtn.addEventListener("click", () => {
+      elapsed = 0;
+      playing = true;
+      playBtn.textContent = "Pause";
+      playBtn.classList.add("active");
+      lastTs = performance.now();
+      showScene(0);
+    });
+
+    langBtn.addEventListener("click", () => {
+      isEnglish = !isEnglish;
+      applyLanguage();
+    });
+
+    showScene(0);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
