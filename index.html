@@ -7,19 +7,12 @@
   <style>
     :root {
       --bg: #FFFFFF;
-      --pink-soft: #FCEAF2;
-      --pink-border: #F2C7DC;
-      --navy: #14213D;
-      --pink: #B84A7A;
-      --text: #1B1E28;
-      --muted: #5A6072;
-    }
-
-    body.theme-navy-focus {
-      --pink-soft: #EEF2FA;
-      --pink-border: #C4D1EB;
-      --pink: #14213D;
-      --navy: #B84A7A;
+      --pink-soft: #FFF0F6;
+      --pink-border: #F3C4DC;
+      --navy: #1A2B4C;
+      --pink-accent: #B83B70;
+      --text: #1E2330;
+      --muted: #5B657A;
     }
 
     * { box-sizing: border-box; }
@@ -27,543 +20,718 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #F6F7FB;
+      background: #F8F9FC;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       display: grid;
       place-items: center;
-      padding: 16px;
+      padding: 12px;
     }
 
-    .frame {
+    /* Square Frame matching Mobile Web View */
+    .square-frame {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
+      aspect-ratio: 1 / 1.05;
       background: var(--bg);
-      border: 2px solid var(--pink-border);
-      border-radius: 12px;
+      border: 3px solid var(--pink-border);
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 16px 40px rgba(20, 33, 61, 0.12);
+      box-shadow: 0 16px 42px rgba(26, 43, 76, 0.12);
+      display: flex;
+      flex-direction: column;
     }
 
-    .bar {
+    .top-nav {
       background: var(--pink-soft);
-      border-bottom: 1px solid var(--pink-border);
-      padding: 10px 12px;
+      border-bottom: 2px solid var(--pink-border);
+      padding: 12px 14px;
     }
 
-    .tracks {
+    .progress-bar-container {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 5px;
-      margin-bottom: 8px;
-    }
-
-    .track {
-      height: 4px;
-      background: rgba(20, 33, 61, 0.15);
-      overflow: hidden;
-    }
-
-    .track > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: var(--pink);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 0.85rem;
-      color: var(--navy);
-    }
-
-    .btns {
-      display: flex;
-      gap: 6px;
-    }
-
-    button.btn {
-      border: 1px solid var(--navy);
-      background: #FFFFFF;
-      color: var(--navy);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button.btn.primary {
-      background: var(--pink);
-      border-color: var(--pink);
-      color: #FFFFFF;
-    }
-
-    .stage {
-      min-height: 460px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--bg);
-    }
-
-    .slide {
-      display: none;
-      animation: fadeSlide 0.35s ease;
-    }
-
-    .slide.active { display: block; }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tag {
-      display: inline-block;
-      background: var(--pink-soft);
-      color: var(--navy);
-      border: 1px solid var(--pink-border);
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
       margin-bottom: 10px;
     }
 
-    h1, h2 {
-      margin: 0 0 10px;
+    .progress-track {
+      height: 5px;
+      background: rgba(26, 43, 76, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-track > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--pink-accent);
+      transition: width 0.1s linear;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.95rem;
       color: var(--navy);
-      line-height: 1.3;
+      letter-spacing: -0.01em;
     }
 
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.25rem; }
-
-    p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 0.96rem;
-    }
-
-    .box {
-      border: 1px solid var(--pink-border);
-      background: var(--pink-soft);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
-    .subtabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .action-group {
+      display: flex;
       gap: 6px;
-      margin-top: 8px;
     }
 
-    .subtab {
-      border: 1px solid var(--navy);
+    button.ctrl-btn {
+      border: 1.5px solid var(--navy);
       background: #FFFFFF;
       color: var(--navy);
-      border-radius: 6px;
-      padding: 7px 8px;
+      border-radius: 8px;
+      padding: 5px 12px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .subtab.active {
+    button.ctrl-btn:hover {
+      background: var(--pink-soft);
+    }
+
+    button.ctrl-btn.active-accent {
+      background: var(--pink-accent);
+      border-color: var(--pink-accent);
+      color: #FFFFFF;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 22px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide-view {
+      display: none;
+      animation: slideIn 0.35s ease-out;
+    }
+
+    .slide-view.active {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--pink-soft);
+      color: var(--pink-accent);
+      border: 1px solid var(--pink-border);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 4px 0 8px;
+      color: var(--navy);
+      font-size: 1.35rem;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .desc-text {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .card-box {
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .card-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .sub-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .sub-tab-btn {
+      border: 1.5px solid var(--navy);
+      background: #FFFFFF;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .sub-tab-btn.active {
       background: var(--navy);
       color: #FFFFFF;
     }
 
-    .sub-detail {
-      margin-top: 8px;
+    .sub-tab-desc {
+      margin-top: 10px;
       background: #FFFFFF;
       border: 1px solid var(--pink-border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text);
+      line-height: 1.5;
     }
 
-    .timer-box {
+    .timer-display {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: #FFFFFF;
-      border: 1px solid var(--pink-border);
-      border-radius: 8px;
-      padding: 12px;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      padding: 12px 14px;
       margin-top: 8px;
     }
 
-    .clock {
-      font-size: 1.6rem;
+    .timer-clock {
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--navy);
       font-variant-numeric: tabular-nums;
     }
 
-    .outro-media-slot {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border: 2px dashed var(--pink);
-      border-radius: 10px;
-      background: var(--pink-soft);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      margin-bottom: 12px;
+    .timer-info {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .outro-media-slot video,
-    .outro-media-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    /* Outro Dancing Meme Cat */
+    .cat-dance-box {
+      width: 140px;
+      height: 155px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
     }
 
-    .outro-title {
-      text-align: center;
+    .dancing-meme-cat {
+      width: 120px;
+      height: 145px;
+      transform-origin: 50% 90%;
+      animation: catBodyDance 0.5s ease-in-out infinite alternate;
+    }
+
+    /* Tabby Kitten Ears and Head dancing */
+    .cat-head {
+      transform-origin: 60px 45px;
+      animation: catHeadBob 0.5s ease-in-out infinite alternate;
+    }
+
+    /* Little paws waving side to side like the video */
+    .cat-paw-l {
+      transform-origin: 32px 65px;
+      animation: catPawWaveL 0.25s ease-in-out infinite alternate;
+    }
+
+    .cat-paw-r {
+      transform-origin: 88px 65px;
+      animation: catPawWaveR 0.25s ease-in-out infinite alternate;
+    }
+
+    .cat-tail {
+      transform-origin: 75px 125px;
+      animation: catTailWag 0.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes catBodyDance {
+      0% { transform: translateY(0) rotate(-6deg) scaleX(0.98); }
+      100% { transform: translateY(-5px) rotate(6deg) scaleX(1.02); }
+    }
+
+    @keyframes catHeadBob {
+      0% { transform: rotate(-4deg) translateY(0); }
+      100% { transform: rotate(4deg) translateY(-2px); }
+    }
+
+    @keyframes catPawWaveL {
+      0% { transform: rotate(-22deg) translateY(-3px); }
+      100% { transform: rotate(18deg) translateY(2px); }
+    }
+
+    @keyframes catPawWaveR {
+      0% { transform: rotate(18deg) translateY(2px); }
+      100% { transform: rotate(-22deg) translateY(-3px); }
+    }
+
+    @keyframes catTailWag {
+      0% { transform: rotate(-12deg); }
+      100% { transform: rotate(15deg); }
+    }
+
+    .outro-text-title {
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--navy);
-      font-size: 1.08rem;
-    }
-
-    .outro-sub {
       text-align: center;
-      color: var(--pink);
-      font-weight: 700;
-      margin-top: 4px;
+      margin-top: 10px;
+      line-height: 1.35;
     }
 
-    .footer-nav {
+    .outro-text-sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--pink-accent);
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .outro-credit {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .bottom-nav {
+      border-top: 2px solid var(--pink-border);
+      background: var(--pink-soft);
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-top: 1px solid var(--pink-border);
-      background: var(--pink-soft);
-      padding: 10px 12px;
+    }
+
+    .nav-btn {
+      border: 1.5px solid var(--navy);
+      background: #FFFFFF;
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 6px 14px;
       font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-indicator {
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--navy);
     }
   </style>
 </head>
 <body>
-  <div class="frame" id="app">
-    <div class="bar">
-      <div class="tracks" id="tracks">
-        <div class="track"><i></i></div>
-        <div class="track"><i></i></div>
-        <div class="track"><i></i></div>
-        <div class="track"><i></i></div>
-        <div class="track"><i></i></div>
-        <div class="track"><i></i></div>
+  <div class="square-frame">
+    
+    <div class="top-nav">
+      <div class="progress-bar-container" id="progressBar">
+        <div class="progress-track"><i></i></div>
+        <div class="progress-track"><i></i></div>
+        <div class="progress-track"><i></i></div>
+        <div class="progress-track"><i></i></div>
+        <div class="progress-track"><i></i></div>
+        <div class="progress-track"><i></i></div>
       </div>
-      <div class="controls">
-        <span class="brand">ai.neurostudy</span>
-        <div class="btns">
-          <button class="btn primary" id="togglePlay" type="button">Pause</button>
-          <button class="btn" id="toggleLang" type="button">AR</button>
-          <button class="btn" id="toggleTheme" type="button">Color</button>
+      <div class="top-actions">
+        <span class="brand-title">ai.neurostudy • AI Point</span>
+        <div class="action-group">
+          <button class="ctrl-btn active-accent" id="playPauseBtn" type="button">Pause</button>
+          <button class="ctrl-btn" id="langToggleBtn" type="button">AR</button>
         </div>
       </div>
     </div>
 
-    <div class="stage">
+    
+    <div class="content-area">
       
-      <section class="slide active" data-dur="12000">
-        <span class="tag" data-en="01 • INTRO" data-ar="01 • البداية">01 • INTRO</span>
-        <h1>ENG.Eilaf Mohammed</h1>
-        <p data-en="Welcome to ai.neurostudy — a calm, organized study space built to replace chaotic group chats." data-ar="أهلاً بكم في ai.neurostudy — مساحة دراسية مرتبة تغني الطلاب عن دوخة الكروبات.">
-          Welcome to ai.neurostudy — a calm, organized study space built to replace chaotic group chats.
-        </p>
-        <div class="box">
-          <strong data-en="What you can do right here:" data-ar="شنو تگدر تسوي هنا:">What you can do right here:</strong>
-          <p style="margin:6px 0 0;" data-en="Switch language (EN/AR), toggle Pink & Navy colors, explore structured tabs, and track study hours." data-ar="تبديل اللغة (عربي/إنجليزي)، تغيير ألوان البينكي والكحلي، فتح التبويبات، وحساب ساعات الدراسة.">
-            Switch language (EN/AR), toggle Pink & Navy colors, explore structured tabs, and track study hours.
+      <section class="slide-view active" data-duration="24000">
+        <span class="slide-badge" data-en="01 • INTRODUCTION" data-ar="01 • المقدمة">01 • INTRODUCTION</span>
+        <div>
+          <h2 data-en="ENG.Eilaf Mohammed" data-ar="المهندسة إيلاف محمد">ENG.Eilaf Mohammed</h2>
+          <p class="desc-text" data-en="Welcome to ai.neurostudy! Designed specifically for students to replace cluttered, chaotic group chats with a structured, calm study platform." data-ar="أهلاً بكم في ai.neurostudy! نظام دراسي متكامل مصمم خصيصاً للطلاب كبديل عن فوضى ودوخة الكروبات المتناثرة.">
+            Welcome to ai.neurostudy! Designed specifically for students to replace cluttered, chaotic group chats with a structured, calm study platform.
+          </p>
+        </div>
+        <div class="card-box">
+          <strong data-en="Key Features:" data-ar="أبرز المزايا:">Key Features:</strong>
+          <p style="margin: 4px 0 0; font-size: 0.85rem;" data-en="Structured subject tabs, exam preparation flows, interactive study timers, and seamless EN/AR switching." data-ar="تبويبات منظمة للمواد، مسارات تحضير للامتحانات، مؤقت دراسة تفاعلي، وتبديل فوري بين العربي والإنجليزي.">
+            Structured subject tabs, exam preparation flows, interactive study timers, and seamless EN/AR switching.
           </p>
         </div>
       </section>
 
       
-      <section class="slide" data-dur="38000">
-        <span class="tag" data-en="02 • WHY IT HELPS" data-ar="02 • فائدته للطلاب">02 • WHY IT HELPS</span>
-        <h2 data-en="Why Students Need This Platform" data-ar="ليش يفيد الطلاب بدل دوخة الكروبات؟">Why Students Need This Platform</h2>
-        <p data-en="Instead of scrolling through hundreds of forwarded PDFs and voice notes, every lecture, summary, mind map, and quiz lives in one clear flow." data-ar="بدل الضياع بين الملفات والرسائل المتناثرة، كل محاضرة وملخص ومخطط وكويز بمكان واحد واضح.">
-          Instead of scrolling through hundreds of forwarded PDFs and voice notes, every lecture, summary, mind map, and quiz lives in one clear flow.
-        </p>
-        <div class="box">
-          <strong data-en="How to use it:" data-ar="شلون تستخدمه:">How to use it:</strong>
-          <p style="margin:6px 0 0;" data-en="1) Pick your language. 2) Open a subject tab. 3) Follow the four learning stages before exams." data-ar="1) اختار اللغة. 2) افتح تبويب المادة. 3) امشي على المراحل الأربع قبل الامتحان.">
-            1) Pick your language. 2) Open a subject tab. 3) Follow the four learning stages before exams.
+      <section class="slide-view" data-duration="35000">
+        <span class="slide-badge" data-en="02 • WHY IT HELPS" data-ar="02 • أهمية المنصة">02 • WHY IT HELPS</span>
+        <div>
+          <h2 data-en="Solving Student Clutter" data-ar="حل دوخة الكروبات وضياع الملفات">Solving Student Clutter</h2>
+          <p class="desc-text" data-en="No more scrolling endlessly through hundreds of forwarded audio notes, PDFs, and links. Everything you need is structured in one logical flow." data-ar="وداعاً للبحث الطويل عبر مئات الرسائل والملفات المتناثرة. كل ما يحتاجه الطالب مرتب في مسار واحد واضح ومريح.">
+            No more scrolling endlessly through hundreds of forwarded audio notes, PDFs, and links. Everything you need is structured in one logical flow.
+          </p>
+        </div>
+        <div class="card-box">
+          <strong data-en="How to use:" data-ar="كيفية الاستخدام:">How to use:</strong>
+          <p style="margin: 4px 0 0; font-size: 0.85rem;" data-en="Toggle language (AR/EN), pick any subject tab, review summaries, test yourself, and track your study time." data-ar="بدّل اللغة (عربي/إنجليزي)، اختر تبويب المادة، راجع الملخصات، اختبر نفسك، واحسب وقت دراستك.">
+            Toggle language (AR/EN), pick any subject tab, review summaries, test yourself, and track your study time.
           </p>
         </div>
       </section>
 
       
-      <section class="slide" data-dur="55000">
-        <span class="tag" data-en="03 • PROGRAMMING BASICS" data-ar="03 • أساسيات البرمجة">03 • PROGRAMMING BASICS</span>
-        <h2 data-en="Four Interactive Sub-Tabs" data-ar="أربع تبويبات تفاعلية داخل البرمجة">Four Interactive Sub-Tabs</h2>
-        <p data-en="Tap any sub-tab below to see its exact study role:" data-ar="اضغط على أي تبويب جوا حتى تشوف دوره بالدراسة:">
-          Tap any sub-tab below to see its exact study role:
-        </p>
-        <div class="subtabs">
-          <button class="subtab active" data-sub="handout" type="button" data-en="Main Handout" data-ar="الملزمة الأساسية">Main Handout</button>
-          <button class="subtab" data-sub="summary" data-en="理解 Summary" data-ar="الملخص للفهم">理解 Summary</button>
-          <button class="subtab" data-sub="map" data-en="Memory Map" data-ar="المخطط للذاكرة">Memory Map</button>
-          <button class="subtab" data-sub="quiz" data-en="Self Quiz" data-ar="الكويز">Self Quiz</button>
+      <section class="slide-view" data-duration="45000">
+        <span class="slide-badge" data-en="03 • PROGRAMMING BASICS" data-ar="03 • أساسيات البرمجة">03 • PROGRAMMING BASICS</span>
+        <div>
+          <h2 data-en="Programming Basics Flow" data-ar="مسار أساسيات البرمجة">Programming Basics Flow</h2>
+          <p class="desc-text" data-en="Four clear stages designed to take you from core reference straight to test readiness:" data-ar="أربع مراحل أساسية تأخذك من المادة الأساسية مباشرة إلى الجاهزية للامتحان:">
+            Four clear stages designed to take you from core reference straight to test readiness:
+          </p>
+          <div class="sub-tabs-grid">
+            <button class="sub-tab-btn active" data-id="handout" type="button" data-en="Main Handout" data-ar="الملزمة الأساسية">Main Handout</button>
+            <button class="sub-tab-btn" data-id="summary" type="button" data-en="Summary" data-ar="الملخص للفهم">Summary</button>
+            <button class="sub-tab-btn" data-id="map" type="button" data-en="Memory Map" data-ar="المخطط للذاكرة">Memory Map</button>
+            <button class="sub-tab-btn" data-id="quiz" type="button" data-en="Self Quiz" data-ar="الكويز">Self Quiz</button>
+          </div>
+          <div class="sub-tab-desc" id="subTabDesc"></div>
         </div>
-        <div class="sub-detail" id="subDetail"></div>
       </section>
 
       
-      <section class="slide" data-dur="42000">
-        <span class="tag" data-en="04 • STUDY TIMER" data-ar="04 • تايمر الدراسة">04 • STUDY TIMER</span>
-        <h2 data-en="Focus Timer & Total Hours" data-ar="مؤقت التركيز وحساب ساعات الدراسة">Focus Timer & Total Hours</h2>
-        <p data-en="Tracks your active study sessions and saves total completed minutes locally." data-ar="يحسب جلسات تركيزك ويخزن مجموع وقت دراستك تلقائياً.">
-          Tracks your active study sessions and saves total completed minutes locally.
-        </p>
-        <div class="box">
-          <div class="timer-box">
+      <section class="slide-view" data-duration="38000">
+        <span class="slide-badge" data-en="04 • FOCUS TIMER" data-ar="04 • مؤقت التركيز">04 • FOCUS TIMER</span>
+        <div>
+          <h2 data-en="Integrated Study Timer" data-ar="مؤقت الدراسة والتركيز">Integrated Study Timer</h2>
+          <p class="desc-text" data-en="Keep track of your study sessions with an active timer that logs your total study hours directly." data-ar="تتبّع جلسات دراستك مع مؤقت نشط يحسب ويحفظ إجمالي ساعات دراستك مباشرة.">
+            Keep track of your study sessions with an active timer that logs your total study hours directly.
+          </p>
+        </div>
+        <div class="card-box">
+          <div class="timer-display">
             <div>
-              <div class="clock" id="clock">25:00</div>
-              <div style="font-size:0.8rem;color:var(--muted);" id="totalSaved">Total logged: 0m</div>
+              <div class="timer-clock" id="timerClock">25:00</div>
+              <div class="timer-info" id="timerLogged">Logged: 0 minutes</div>
             </div>
-            <div class="btns">
-              <button class="btn primary" id="startTimer" type="button">Start</button>
-              <button class="btn" id="resetTimer" type="button">Reset</button>
+            <div class="action-group">
+              <button class="ctrl-btn active-accent" id="timerStartBtn" type="button">Start</button>
+              <button class="ctrl-btn" id="timerResetBtn" type="button">Reset</button>
             </div>
           </div>
         </div>
       </section>
 
       
-      <section class="slide" data-dur="40000">
-        <span class="tag" data-en="05 • AI & ROBOTICS BOT" data-ar="05 • روبوت الذكاء والروبوت">05 • AI & ROBOTICS BOT</span>
-        <h2 data-en="Smart Study Assistant Bot" data-ar="الروبوت المساعد للذكاء والروبوت">Smart Study Assistant Bot</h2>
-        <p data-en="Explains algorithms, sensors, control loops, and code logic in plain steps whenever you get stuck." data-ar="يشرح الخوارزميات والحساسات وحلقات التحكم والمنطق البرمجي خطوة بخطوة وقت ما توگف.">
-          Explains algorithms, sensors, control loops, and code logic in plain steps whenever you get stuck.
-        </p>
-        <div class="box">
-          <strong data-en="Example prompt:" data-ar="مثال سؤال:">Example prompt:</strong>
-          <p style="margin:6px 0 0;" data-en="“Compare PID control and rule-based logic with a simple robot example.”" data-ar="«قارن بين تحكم PID والمنطق الشرطي بمثال بسيط لروبوت.»">
-            “Compare PID control and rule-based logic with a simple robot example.”
+      <section class="slide-view" data-duration="32000">
+        <span class="slide-badge" data-en="05 • SUBJECT NAVIGATION" data-ar="05 • تنظيم المواد">05 • SUBJECT NAVIGATION</span>
+        <div>
+          <h2 data-en="Organized Study Modules" data-ar="المواد والمساقات المنظمة">Organized Study Modules</h2>
+          <p class="desc-text" data-en="Seamlessly navigate through essential university coursework, AI applications, robotics logic, and practical programming." data-ar="تنقل بسلاسة بين المواد الجامعية الأساسية، تطبيقات الذكاء الاصطناعي، منطق الروبوت، والبرمجة العملية.">
+            Seamlessly navigate through essential university coursework, AI applications, robotics logic, and practical programming.
+          </p>
+        </div>
+        <div class="card-box">
+          <strong data-en="Logical Order:" data-ar="الترتيب المنطقي:">Logical Order:</strong>
+          <p style="margin: 4px 0 0; font-size: 0.85rem;" data-en="Core Lecture Notes → Review Summaries → Visual Maps → Self-Evaluation Quizzes." data-ar="الملزمة الأساسية ← ملخص المراجعة ← الخريطة الذهنية البصرية ← كويز التقييم الذاتي.">
+            Core Lecture Notes → Review Summaries → Visual Maps → Self-Evaluation Quizzes.
           </p>
         </div>
       </section>
 
       
-      <section class="slide" data-dur="25000">
-        <span class="tag" data-en="06 • OUTRO" data-ar="06 • الختام">06 • OUTRO</span>
-        <div class="outro-media-slot" id="outroMediaSlot">
-          
-          <video id="catVideo" src="cat-outro.mp4" autoplay loop muted playsinline style="display:none;"></video>
-          <div id="catPlaceholder" style="padding:16px;text-align:center;color:var(--navy);font-size:0.88rem;font-weight:700;">
-            Place your exact dancing cat file named <code>cat-outro.mp4</code> next to <code>index.html</code> (no SVG replacement).
+      <section class="slide-view" data-duration="24000">
+        <span class="slide-badge" data-en="06 • CONCLUSION" data-ar="06 • الختام">06 • CONCLUSION</span>
+        
+        <div class="cat-dance-box">
+          <svg class="dancing-meme-cat" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+            
+            <g class="cat-tail">
+              <path d="M74 125 C88 128, 92 110, 85 96" stroke="#5A4035" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M74 125 C88 128, 92 110, 85 96" stroke="#8D624A" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+
+            
+            <path d="M42 135 Q35 144 38 146 Q45 146 48 138 Z" fill="#FCE9ED" stroke="#5A4035" stroke-width="2.5"/>
+            <path d="M78 135 Q85 144 82 146 Q75 146 72 138 Z" fill="#FCE9ED" stroke="#5A4035" stroke-width="2.5"/>
+
+            
+            <ellipse cx="60" cy="98" rx="26" ry="28" fill="#8D624A" stroke="#5A4035" stroke-width="2.5"/>
+            <ellipse cx="60" cy="98" rx="19" ry="21" fill="#FCE9ED"/>
+
+            
+            <g class="cat-paw-l">
+              <path d="M36 74 Q20 54 26 44" stroke="#5A4035" stroke-width="7" stroke-linecap="round"/>
+              <path d="M36 74 Q20 54 26 44" stroke="#8D624A" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="25" cy="44" r="5" fill="#FCE9ED" stroke="#5A4035" stroke-width="2"/>
+            </g>
+
+            <g class="cat-paw-r">
+              <path d="M84 74 Q100 54 94 44" stroke="#5A4035" stroke-width="7" stroke-linecap="round"/>
+              <path d="M84 74 Q100 54 94 44" stroke="#8D624A" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="95" cy="44" r="5" fill="#FCE9ED" stroke="#5A4035" stroke-width="2"/>
+            </g>
+
+            
+            <g class="cat-head">
+              
+              <path d="M38 35 L28 12 L50 24 Z" fill="#5A4035" stroke="#5A4035" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M38 35 L28 12 L50 24 Z" fill="#D3A286" stroke-width="0"/>
+              <path d="M82 35 L92 12 L70 24 Z" fill="#5A4035" stroke="#5A4035" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M82 35 L92 12 L70 24 Z" fill="#D3A286" stroke-width="0"/>
+
+              
+              <ellipse cx="60" cy="46" rx="24" ry="20" fill="#8D624A" stroke="#5A4035" stroke-width="2.5"/>
+              <ellipse cx="60" cy="50" rx="19" ry="14" fill="#FCE9ED"/>
+
+              
+              <circle cx="49" cy="43" r="4" fill="#1C1816"/>
+              <circle cx="71" cy="43" r="4" fill="#1C1816"/>
+              <circle cx="47.5" cy="41.5" r="1.2" fill="#FFFFFF"/>
+              <circle cx="69.5" cy="41.5" r="1.2" fill="#FFFFFF"/>
+
+              
+              <path d="M57 48 L63 48 L60 51 Z" fill="#D2748C"/>
+
+              
+              <path d="M53 54 Q60 59 67 54" stroke="#5A4035" stroke-width="2" stroke-linecap="round"/>
+
+              
+              <path d="M32 48 L41 49 M32 53 L41 52 M88 48 L79 49 M88 53 L79 52" stroke="#5A4035" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="outro-text-title" data-en="That's the end of my presentation" data-ar="هذه نهاية عرضي التقديمي">
+            That's the end of my presentation
           </div>
+          <div class="outro-text-sub" data-en="Thank You for Listening!" data-ar="شكراً لحسن استماعكم!">
+            Thank You for Listening!
+          </div>
+          <div class="outro-credit">ENG.Eilaf Mohammed</div>
         </div>
-        <div class="outro-title" data-en="Thank you for listening to the presentation" data-ar="شكراً لحسن الاستماع للعرض">
-          Thank you for listening to the presentation
-        </div>
-        <div class="outro-sub">ENG.Eilaf Mohammed</div>
       </section>
     </div>
 
-    <div class="footer-nav">
-      <button class="btn" id="prevSlide" type="button">Prev</button>
-      <span id="slideCounter">1 / 6</span>
-      <button class="btn" id="nextSlide" type="button">Next</button>
+    
+    <div class="bottom-nav">
+      <button class="nav-btn" id="prevBtn" type="button">Prev</button>
+      <span class="slide-indicator" id="slideIndex">1 / 6</span>
+      <button class="nav-btn" id="nextBtn" type="button">Next</button>
     </div>
   </div>
 
   <script>
-    const slides = Array.from(document.querySelectorAll(".slide"));
-    const tracks = Array.from(document.querySelectorAll(".track > i"));
-    const counter = document.getElementById("slideCounter");
-    const togglePlay = document.getElementById("togglePlay");
-    const toggleLang = document.getElementById("toggleLang");
-    const toggleTheme = document.getElementById("toggleTheme");
-    const prevSlide = document.getElementById("prevSlide");
-    const nextSlide = document.getElementById("nextSlide");
+    const slides = Array.from(document.querySelectorAll(".slide-view"));
+    const tracks = Array.from(document.querySelectorAll(".progress-track > i"));
+    const slideIndexEl = document.getElementById("slideIndex");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
 
     let lang = "en";
-    let idx = 0;
-    let playing = true;
-    let elapsed = 0;
-    let lastTs = performance.now();
+    let activeIdx = 0;
+    let isPlaying = true;
+    let elapsedMs = 0;
+    let lastTimestamp = performance.now();
 
-    const subCopy = {
+    const subTabTexts = {
       handout: {
-        en: "Main Handout: Core reference notes and official syntax in clean order.",
-        ar: "الملزمة الأساسية: المرجع الكامل والقواعد الأساسية بترتيب واضح."
+        en: "Main Handout: Core lecture materials, syntax guides, and direct syllabus readings in clean, organized order.",
+        ar: "الملزمة الأساسية: المحاضرات والمواد الأساسية مع شرح القواعد البرمجية بترتيب سهل ومباشر."
       },
       summary: {
-        en: "Understanding Summary: Short plain-English/Arabic breakdown to grasp the idea fast.",
-        ar: "الملخص للفهم: تبسيط مباشر حتى تفهم الفكرة بسرعة قبل الحفظ."
+        en: "Summary: Condensed plain-language breakdowns to quickly grasp complex concepts before exams.",
+        ar: "الملخص للفهم: تلخيص مكثف بلغة واضحة وبسيطة لمراجعة الأفكار الأساسية قبل الامتحان."
       },
       map: {
-        en: "Memory Map: Visual links between loops, conditions, and functions for rapid recall.",
-        ar: "المخطط للذاكرة: ربط بصري بين الشروط والحلقات والدوال لاسترجاع أسرع."
+        en: "Memory Map: Visual flowcharts connecting loops, conditions, and functions for instant mental recall.",
+        ar: "المخطط للذاكرة: خرائط ذهنية بصرية تربط الشروط والحلقات البرمجية لتثبيت الحفظ والاسترجاع."
       },
       quiz: {
-        en: "Self Quiz: Quick practice checks to verify real mastery before test day.",
-        ar: "الكويز: اختبار سريع للتأكد من الفهم الفعلي قبل الامتحان."
+        en: "Self Quiz: Fast interactive test questions to check your understanding and find knowledge gaps.",
+        ar: "الكويز: أسئلة اختبار ذاتي سريعة للتأكد من فهمك الفعلي ومعرفة النقاط التي تحتاج مراجعة."
       }
     };
 
-    const subDetail = document.getElementById("subDetail");
-    const subButtons = Array.from(document.querySelectorAll(".subtab"));
-    let activeSub = "handout";
+    const subTabDesc = document.getElementById("subTabDesc");
+    const subTabBtns = Array.from(document.querySelectorAll(".sub-tab-btn"));
+    let currentSubTab = "handout";
 
-    function renderSub() {
-      subButtons.forEach((b) => {
-        b.classList.toggle("active", b.dataset.sub === activeSub);
-        b.textContent = b.dataset[lang] || b.dataset.en;
+    function updateSubTabs() {
+      subTabBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.id === currentSubTab);
+        btn.textContent = btn.dataset[lang];
       });
-      subDetail.textContent = subCopy[activeSub][lang];
+      subTabDesc.textContent = subTabTexts[currentSubTab][lang];
     }
 
-    subButtons.forEach((b) => {
-      b.addEventListener("click", () => {
-        activeSub = b.dataset.sub;
-        renderSub();
+    subTabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentSubTab = btn.dataset.id;
+        updateSubTabs();
       });
     });
 
-    function applyLang() {
+    function applyLanguage() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      toggleLang.textContent = lang === "en" ? "AR" : "EN";
+      langToggleBtn.textContent = lang === "en" ? "AR" : "EN";
+
       document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
-        if (!el.classList.contains("subtab")) {
+        if (!el.classList.contains("sub-tab-btn")) {
           el.textContent = el.dataset[lang];
         }
       });
-      prevSlide.textContent = lang === "en" ? "Prev" : "السابق";
-      nextSlide.textContent = lang === "en" ? "Next" : "التالي";
-      togglePlay.textContent = playing
+
+      prevBtn.textContent = lang === "en" ? "Prev" : "السابق";
+      nextBtn.textContent = lang === "en" ? "Next" : "التالي";
+      playPauseBtn.textContent = isPlaying
         ? (lang === "en" ? "Pause" : "إيقاف")
         : (lang === "en" ? "Play" : "تشغيل");
-      renderSub();
-      updateTotalLabel();
+
+      updateSubTabs();
+      updateTimerDisplay();
     }
 
-    function goTo(newIdx) {
-      idx = (newIdx + slides.length) % slides.length;
-      elapsed = 0;
-      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-      tracks.forEach((t, i) => {
-        t.style.width = i < idx ? "100%" : "0%";
+    function switchSlide(targetIdx) {
+      activeIdx = (targetIdx + slides.length) % slides.length;
+      elapsedMs = 0;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === activeIdx));
+      tracks.forEach((track, i) => {
+        track.style.width = i < activeIdx ? "100%" : "0%";
       });
-      counter.textContent = `${idx + 1} / ${slides.length}`;
+      slideIndexEl.textContent = `${activeIdx + 1} / ${slides.length}`;
     }
 
-    function loop(now) {
-      const dt = now - lastTs;
-      lastTs = now;
-      if (playing) {
-        elapsed += dt;
-        const dur = Number(slides[idx].dataset.dur || 25000);
-        tracks[idx].style.width = `${Math.min(100, (elapsed / dur) * 100)}%`;
-        if (elapsed >= dur) {
-          if (idx < slides.length - 1) {
-            goTo(idx + 1);
+    function animationTick(now) {
+      const delta = now - lastTimestamp;
+      lastTimestamp = now;
+
+      if (isPlaying) {
+        elapsedMs += delta;
+        const currentDur = Number(slides[activeIdx].dataset.duration || 25000);
+        tracks[activeIdx].style.width = `${Math.min(100, (elapsedMs / currentDur) * 100)}%`;
+
+        if (elapsedMs >= currentDur) {
+          elapsedMs = 0;
+          if (activeIdx < slides.length - 1) {
+            switchSlide(activeIdx + 1);
           } else {
-            playing = false;
-            applyLang();
+            isPlaying = false;
+            applyLanguage();
           }
         }
       }
-      requestAnimationFrame(loop);
+      requestAnimationFrame(animationTick);
     }
 
-    togglePlay.addEventListener("click", () => {
-      playing = !playing;
-      lastTs = performance.now();
-      applyLang();
+    playPauseBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      lastTimestamp = performance.now();
+      applyLanguage();
     });
 
-    toggleLang.addEventListener("click", () => {
+    langToggleBtn.addEventListener("click", () => {
       lang = lang === "en" ? "ar" : "en";
-      applyLang();
+      applyLanguage();
     });
 
-    toggleTheme.addEventListener("click", () => {
-      document.body.classList.toggle("theme-navy-focus");
-    });
+    prevBtn.addEventListener("click", () => switchSlide(activeIdx - 1));
+    nextBtn.addEventListener("click", () => switchSlide(activeIdx + 1));
 
-    prevSlide.addEventListener("click", () => goTo(idx - 1));
-    nextSlide.addEventListener("click", () => goTo(idx + 1));
+    // Focus Timer
+    let secondsLeft = 25 * 60;
+    let timerInterval = null;
+    let totalMinutes = Number(localStorage.getItem("ai_study_total_mins") || 0);
+    const timerClock = document.getElementById("timerClock");
+    const timerLogged = document.getElementById("timerLogged");
 
-    // Timer + saved study minutes
-    let sec = 25 * 60;
-    let timerHandle = null;
-    let totalMinutes = Number(localStorage.getItem("neuro_study_mins") || 0);
-    const clockEl = document.getElementById("clock");
-    const totalSavedEl = document.getElementById("totalSaved");
-
-    function renderClock() {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      clockEl.textContent = `${m}:${s}`;
+    function updateTimerDisplay() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      timerClock.textContent = `${m}:${s}`;
+      timerLogged.textContent = lang === "en"
+        ? `Logged: ${totalMinutes} minutes`
+        : `المجموع المسجل: ${totalMinutes} دقيقة`;
     }
 
-    function updateTotalLabel() {
-      totalSavedEl.textContent = lang === "en"
-        ? `Total logged: ${totalMinutes}m`
-        : `المجموع المسجل: ${totalMinutes} د`;
-    }
-
-    document.getElementById("startTimer").addEventListener("click", () => {
-      if (timerHandle) return;
-      timerHandle = setInterval(() => {
-        if (sec > 0) {
-          sec -= 1;
-          renderClock();
-        } else {
-          clearInterval(timerHandle);
-          timerHandle = null;
-          totalMinutes += 25;
-          localStorage.setItem("neuro_study_mins", String(totalMinutes));
-          updateTotalLabel();
-          sec = 25 * 60;
-          renderClock();
-        }
-      }, 1000);
+    document.getElementById("timerStartBtn").addEventListener("click", function() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        this.textContent = lang === "en" ? "Start" : "ابدأ";
+        this.classList.remove("active-accent");
+      } else {
+        this.textContent = lang === "en" ? "Pause" : "إيقاف";
+        this.classList.add("active-accent");
+        timerInterval = setInterval(() => {
+          if (secondsLeft > 0) {
+            secondsLeft -= 1;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            totalMinutes += 25;
+            localStorage.setItem("ai_study_total_mins", String(totalMinutes));
+            secondsLeft = 25 * 60;
+            this.textContent = lang === "en" ? "Start" : "ابدأ";
+            this.classList.remove("active-accent");
+            updateTimerDisplay();
+          }
+        }, 1000);
+      }
     });
 
-    document.getElementById("resetTimer").addEventListener("click", () => {
-      clearInterval(timerHandle);
-      timerHandle = null;
-      sec = 25 * 60;
-      renderClock();
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      secondsLeft = 25 * 60;
+      document.getElementById("timerStartBtn").textContent = lang === "en" ? "Start" : "ابدأ";
+      document.getElementById("timerStartBtn").classList.remove("active-accent");
+      updateTimerDisplay();
     });
 
-    // Show user's real cat video if uploaded next to index.html
-    const catVideo = document.getElementById("catVideo");
-    const catPlaceholder = document.getElementById("catPlaceholder");
-    catVideo.addEventListener("loadeddata", () => {
-      catPlaceholder.style.display = "none";
-      catVideo.style.display = "block";
-    });
-
-    renderClock();
-    applyLang();
-    goTo(0);
-    requestAnimationFrame(loop);
+    // Initialize
+    updateTimerDisplay();
+    applyLanguage();
+    switchSlide(0);
+    requestAnimationFrame(animationTick);
   </script>
 </body>
 </html>
