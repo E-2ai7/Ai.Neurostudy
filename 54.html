@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>AI. NeuroStudy — Eng. Eilaf Mohammed</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(155deg, #f7f2fb 0%, #ebe5f5 48%, #e4e9f7 100%);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-solid: #ffffff;
+      --navy: #1c2240;
+      --navy-soft: #2b335c;
+      --pink: #d946a8;
+      --purple: #8b5cf6;
+      --pink-grad: linear-gradient(135deg, #e879c0 0%, #a855f7 100%);
+      --text: #1c2240;
+      --muted: #646b8c;
+      --border: rgba(28, 34, 64, 0.10);
+      --ok: #16a34a;
+      --err: #dc2626;
+      --shadow: 0 12px 32px rgba(28, 34, 64, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+    .splash {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-grad);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 100;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: var(--pink-grad);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.35);
+    }
+    .splash-logo strong { font-size: 30px; line-height: 1; }
+    .splash-logo span { font-size: 11px; margin-top: 4px; opacity: 0.95; }
+    .owner-pill {
+      background: var(--navy);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 242, 251, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--pink-grad);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.28);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 17px; color: var(--navy); }
+    .brand p { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+    .badge-eng {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .subjects-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .subjects-scroll::-webkit-scrollbar { display: none; }
+    .sub-chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      padding: 9px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(28, 34, 64, 0.04);
+    }
+    .sub-chip.active {
+      background: var(--pink-grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.30);
+    }
+
+    .hero {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero h2 { margin: 0; font-size: 19px; color: var(--navy); }
+    .hero p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .stats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      background: rgba(28, 34, 64, 0.07);
+      color: var(--navy);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sec-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 520px) {
+      .sec-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .sec-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      padding: 10px 8px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .sec-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .item-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 18px rgba(28, 34, 64, 0.05);
+    }
+    .item-title { font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--navy); }
+    .open-btn {
+      background: var(--pink-grad);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .quiz-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .quiz-card h3 { margin: 0; font-size: 15px; color: var(--navy); }
+    .score-tag {
+      background: rgba(168, 85, 247, 0.14);
+      color: var(--navy);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .q-block {
+      padding: 12px 0;
+      border-top: 1px dashed var(--border);
+    }
+    .q-text { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8f6fc;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn.ok { background: rgba(22, 163, 74, 0.14); border-color: var(--ok); color: #14532d; }
+    .opt-btn.err { background: rgba(220, 38, 38, 0.12); border-color: var(--err); color: #7f1d1d; }
+
+    .timer-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 460px;
+      margin: 12px auto;
+    }
+    .timer-display {
+      font-size: 58px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--navy);
+      margin: 14px 0 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--pink-grad);
+      color: #fff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: rgba(28, 34, 64, 0.08);
+      color: var(--navy);
+      border: none;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-card {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .form-card label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; }
+    .form-card input, .form-card select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #f9f7fc;
+      color: var(--navy);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92vw, 440px);
+      background: var(--navy);
+      border-radius: 22px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      box-shadow: 0 14px 36px rgba(28, 34, 64, 0.35);
+      z-index: 30;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 10px 6px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-item.active {
+      background: var(--pink-grad);
+      color: #fff;
+    }
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="splash-logo">
+      <strong>AI</strong>
+      <span>NeuroStudy</span>
+    </div>
+    <div class="owner-pill">Eng. Eilaf Mohammed</div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">AI</div>
+        <div>
+          <h1>AI. NeuroStudy</h1>
+          <p>إعداد م. إيلاف محمد بمساعدة الذكاء الاصطناعي</p>
+        </div>
+      </div>
+      <div class="badge-eng">Eng. Eilaf</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Study View -->
+    <section class="view active" id="view-study">
+      <div class="subjects-scroll" id="subjects"></div>
+
+      <div class="hero">
+        <div>
+          <h2 id="subject-title">الرياضيات</h2>
+          <p id="subject-sub">الملازم، الملخصات، مخططات خطوات الحل، والكويزات التفاعلية</p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="sec-tabs" id="sec-tabs"></div>
+      <div id="content"></div>
+    </section>
+
+    <!-- Timer View -->
+    <section class="view" id="view-timer">
+      <div class="timer-box">
+        <h2 style="margin:0;color:var(--navy);">⏱️ مؤقت الدراسة الذكي</h2>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:13px;">جلسة تركيز 50 دقيقة + استراحة 10 دقائق</p>
+        <div class="timer-display" id="timer-display">50:00</div>
+        <div class="timer-actions">
+          <button class="btn-primary" id="btn-start">ابدأ</button>
+          <button class="btn-navy" id="btn-pause">إيقاف</button>
+          <button class="btn-ghost" id="btn-50">50 دقيقة</button>
+          <button class="btn-ghost" id="btn-10">استراحة 10 د</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manage View -->
+    <section class="view" id="view-manage">
+      <div class="form-card">
+        <h2 style="margin:0 0 6px;font-size:17px;">➕ إضافة ملف أو ملخص سريع</h2>
+        <p style="margin:0 0 12px;font-size:12px;color:var(--muted);">يُحفظ مباشرة على جهازج داخل المنصة</p>
+
+        <label>المادة</label>
+        <select id="add-subject"></select>
+
+        <label>القسم</label>
+        <select id="add-section">
+          <option value="lectures">📘 الملازم</option>
+          <option value="summaries">📝 الملخصات</option>
+          <option value="mindmaps">🧠 مخططات الحل</option>
+        </select>
+
+        <label>العنوان</label>
+        <input id="add-title" type="text" placeholder="مثال: ملزمة 5 — التكامل" />
+
+        <label>رابط الملف (Google Drive أو غيره)</label>
+        <input id="add-url" type="url" placeholder="https://drive.google.com/..." />
+
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+          <button class="btn-primary" id="btn-add-save">حفظ الإضافة</button>
+          <button class="btn-ghost" id="btn-reset-data">استعادة البيانات الافتراضية</button>
+        </div>
+        <p id="add-msg" style="font-size:12px;color:var(--ok);margin-top:10px;font-weight:700;"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="view-study"><span>📚</span><span>المواد</span></button>
+    <button class="nav-item" data-view="view-timer"><span>⏱️</span><span>المؤقت</span></button>
+    <button class="nav-item" data-view="view-manage"><span>➕</span><span>إضافة</span></button>
+  </nav>
+
+  <script>
+    const DATA_VERSION = "neurostudy_v4_math_complete";
+
+    const DEFAULT_DATA = [
+    {
+        "id": "math",
+        "ar": "الرياضيات",
+        "en": "Mathematics 1",
+        "icon": "📐",
+        "lectures": [
+            {
+                "title": "math1 — الدوال، المجال والمدى، التماثل، الدائرة والقطع المكافئ (رياضيات 1.docx)",
+                "url": "https://drive.google.com/file/d/1DUNAS599lg1p_cudLag27d1BxyzDfiex/view?usp=drivesdk"
+            },
+            {
+                "title": "math2 — الإحداثيات الديكارتية، المسافة والمنتصف، الميل والمستقيمات (رياضيات 2.docx)",
+                "url": "https://drive.google.com/file/d/1SulgPhpXe0egd7pfzirxTGet6usoapzr/view?usp=drivesdk"
+            },
+            {
+                "title": "math3 — القيمة المطلقة، جبر الدوال، التركيب والتحويلات الهندسية (رياضيات 3.docx)",
+                "url": "https://drive.google.com/file/d/1DpErXmpXiLArqBZ8817UWk9RgEvI_d1g/view?usp=drivesdk"
+            },
+            {
+                "title": "math4 — الدوال المثلثية، التحويلات، العكسية والمتطابقات (رياضيات 4.docx)",
+                "url": "https://drive.google.com/file/d/1wfMA4oKoMFxMTAvTYr-A0BplBAiq99rq/view?usp=drivesdk"
+            },
+            {
+                "title": "Math in AI Lec. 1 — الأسس والجذور (Math in AI Lec. 1.pdf)",
+                "url": "https://drive.google.com/file/d/1w4ipmFsjMOtbcHZqyH003qjeOawmEd_m/view?usp=drivesdk"
+            },
+            {
+                "title": "رياضيات 2 — اللوغاريتمات (رياضيات 2.pdf)",
+                "url": "https://drive.google.com/file/d/1hK5v3DSz5SIX_b4ohk2JYDmJu1RWAz2j/view?usp=drivesdk"
+            }
+        ],
+        "summaries": [
+            {
+                "title": "ملخص رياضيات 1 — القوانين وحلول جميع الأسئلة",
+                "url": "https://drive.google.com/file/d/1-J8C0r7S6LZSMX52H-tILd4XAqmEIkKF/view?usp=drivesdk"
+            },
+            {
+                "title": "ملخص رياضيات 2 — القوانين وحلول جميع الأسئلة",
+                "url": "https://drive.google.com/file/d/1694eZy7jvyRuWBXGa4m27bZuOVXAui7A/view?usp=drivesdk"
+            },
+            {
+                "title": "ملخص رياضيات 3 — القوانين وحلول جميع الأسئلة",
+                "url": "https://drive.google.com/file/d/1QBm7T3uYOLAo2LyHJWTh1Og8uSB9vMHl/view?usp=drivesdk"
+            },
+            {
+                "title": "ملخص رياضيات 4 — القوانين وحلول جميع الأسئلة",
+                "url": "https://drive.google.com/file/d/1HMbKnz5MVTIb-WIlVMtN_xyojLF3__3L/view?usp=drivesdk"
+            }
+        ],
+        "mindmaps": [
+            {
+                "title": "مخطط خطوات الحل — رياضيات 1 (math1)",
+                "url": "https://drive.google.com/file/d/1ZaJoLVeuWLGXBT5BDLy6-h4juqrMZygu/view?usp=drivesdk"
+            },
+            {
+                "title": "مخطط خطوات الحل — رياضيات 2 (math2)",
+                "url": "https://drive.google.com/file/d/1P0SEvHRtP96jqvMNSUq_NCtkbmb3zBPn/view?usp=drivesdk"
+            },
+            {
+                "title": "مخطط خطوات الحل — رياضيات 3 (math3)",
+                "url": "https://drive.google.com/file/d/143Y5QupZ6KxKTTmxuROcr2syHHP_lj5C/view?usp=drivesdk"
+            },
+            {
+                "title": "مخطط خطوات الحل — رياضيات 4 (math4)",
+                "url": "https://drive.google.com/file/d/1ZOj05X4rGB3o10PnYq5ktRkABGSBXXqo/view?usp=drivesdk"
+            }
+        ],
+        "quizzes": [
+            {
+                "title": "كويز math1 — الدوال، المجال، الدائرة والقطع المكافئ",
+                "questions": [
+                    {
+                        "q": "هل العلاقة x² + y = 9 تمثل دالة (y دالة لـ x)؟",
+                        "options": [
+                            "نعم، لأن عزل y يعطي قيمة واحدة لكل x",
+                            "لا، لأن فيها x²",
+                            "لا، لأنها دائرة"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "هل العلاقة y² = 16 - x تمثل دالة؟",
+                        "options": [
+                            "نعم",
+                            "لا، لأن y = ±√(16 - x) يعطي قيمتين",
+                            "نعم فقط عندما x = 0"
+                        ],
+                        "answer": 1
+                    },
+                    {
+                        "q": "ما مجال الدالة f(x) = 1 / √(x - 2)؟",
+                        "options": [
+                            "[2, ∞)",
+                            "(2, ∞)",
+                            "(-∞, 2)"
+                        ],
+                        "answer": 1
+                    },
+                    {
+                        "q": "ما مركز ونصف قطر الدائرة (x - 1)² + (y + 2)² = 9؟",
+                        "options": [
+                            "المركز (1, -2) ونصف القطر 3",
+                            "المركز (-1, 2) ونصف القطر 9",
+                            "المركز (1, 2) ونصف القطر 3"
+                        ],
+                        "answer": 0
+                    }
+                ]
+            },
+            {
+                "title": "كويز math2 — المسافة، المنتصف، والميل",
+                "questions": [
+                    {
+                        "q": "ما المسافة بين النقطتين (0, 0) و (3, 4)؟",
+                        "options": [
+                            "5",
+                            "7",
+                            "√7"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "ما نقطة المنتصف للقطعة بين (2, 4) و (6, 8)؟",
+                        "options": [
+                            "(4, 6)",
+                            "(8, 12)",
+                            "(2, 2)"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "ما ميل المستقيم المار بالنقطتين (1, 2) و (3, 6)؟",
+                        "options": [
+                            "2",
+                            "4",
+                            "1/2"
+                        ],
+                        "answer": 0
+                    }
+                ]
+            },
+            {
+                "title": "كويز math3 — القيمة المطلقة، التركيب، والتحويلات",
+                "questions": [
+                    {
+                        "q": "ما حل المعادلة |x - 3| = 5؟",
+                        "options": [
+                            "{8, -2}",
+                            "{8, 2}",
+                            "{5, -5}"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "إذا كانت f(x) = x + 1 و g(x) = 2x، فما قيمة (f ∘ g)(3)؟",
+                        "options": [
+                            "7",
+                            "8",
+                            "6"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "ما أثر التحويل y = f(x) + 4 على الرسم؟",
+                        "options": [
+                            "إزاحة للأعلى 4 وحدات",
+                            "إزاحة لليمين 4 وحدات",
+                            "إزاحة للأسفل 4 وحدات"
+                        ],
+                        "answer": 0
+                    }
+                ]
+            },
+            {
+                "title": "كويز math4 — الدوال المثلثية والتحويلات",
+                "questions": [
+                    {
+                        "q": "كم تساوي الزاوية 180° بالتقدير الدائري (الراديان)؟",
+                        "options": [
+                            "π",
+                            "2π",
+                            "π/2"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "ما القيمة الدقيقة لـ sin(π/6)؟",
+                        "options": [
+                            "1/2",
+                            "√3/2",
+                            "√2/2"
+                        ],
+                        "answer": 0
+                    },
+                    {
+                        "q": "ما السعة (Amplitude) للموجة y = 3 sin(2x)؟",
+                        "options": [
+                            "3",
+                            "2",
+                            "6"
+                        ],
+                        "answer": 0
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "id": "ai",
+        "ar": "أساسيات الذكاء الاصطناعي",
+        "en": "AI Fundamentals",
+        "icon": "🤖",
+        "lectures": [],
+        "summaries": [],
+        "mindmaps": [],
+        "quizzes": []
+    },
+    {
+        "id": "python",
+        "ar": "بايثون",
+        "en": "Python Programming",
+        "icon": "🐍",
+        "lectures": [],
+        "summaries": [],
+        "mindmaps": [],
+        "quizzes": []
+    },
+    {
+        "id": "circuits",
+        "ar": "الدوائر الكهربائية",
+        "en": "Electric Circuits",
+        "icon": "⚡",
+        "lectures": [],
+        "summaries": [],
+        "mindmaps": [],
+        "quizzes": []
+    },
+    {
+        "id": "drawing",
+        "ar": "الرسم الهندسي",
+        "en": "Engineering Drawing",
+        "icon": "📏",
+        "lectures": [],
+        "summaries": [],
+        "mindmaps": [],
+        "quizzes": []
+    },
+    {
+        "id": "english",
+        "ar": "اللغة الإنكليزية",
+        "en": "English",
+        "icon": "🌐",
+        "lectures": [],
+        "summaries": [],
+        "mindmaps": [],
+        "quizzes": []
+    },
+    {
+        "id": "rights",
+        "ar": "حقوق الإنسان",
+        "en": "Human Rights",
+        "icon": "⚖️",
+        "lectures": [],
+        "summaries": [],
+        "mindmaps": [],
+        "quizzes": []
+    }
+];
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(DATA_VERSION);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData(data) {
+      try {
+        localStorage.setItem(DATA_VERSION, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    let APP_DATA = loadData();
+    let currentSubjectId = "math";
+    let currentSection = "lectures";
+
+    const SECTIONS = [
+      { id: "lectures", label: "📘 الملازم" },
+      { id: "summaries", label: "📝 الملخصات" },
+      { id: "mindmaps", label: "🧠 المخططات" },
+      { id: "quizzes", label: "❓ الكويزات" }
+    ];
+
+    window.addEventListener("load", () => {
+      setTimeout(() => document.getElementById("splash").classList.add("hide"), 650);
+    });
+
+    function renderSubjects() {
+      const wrap = document.getElementById("subjects");
+      const sel = document.getElementById("add-subject");
+      wrap.innerHTML = "";
+      sel.innerHTML = "";
+      APP_DATA.forEach(sub => {
+        const btn = document.createElement("button");
+        btn.className = "sub-chip" + (sub.id === currentSubjectId ? " active" : "");
+        btn.textContent = `${sub.icon || "📘"} ${sub.ar}`;
+        btn.onclick = () => {
+          currentSubjectId = sub.id;
+          renderSubjects();
+          renderContent();
+        };
+        wrap.appendChild(btn);
+
+        const opt = document.createElement("option");
+        opt.value = sub.id;
+        opt.textContent = sub.ar;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderSecTabs() {
+      const wrap = document.getElementById("sec-tabs");
+      wrap.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const btn = document.createElement("button");
+        btn.className = "sec-btn" + (sec.id === currentSection ? " active" : "");
+        btn.textContent = sec.label;
+        btn.onclick = () => {
+          currentSection = sec.id;
+          renderSecTabs();
+          renderContent();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderContent() {
+      const sub = APP_DATA.find(s => s.id === currentSubjectId) || APP_DATA[0];
+      document.getElementById("subject-title").textContent = `${sub.icon || ""} ${sub.ar} — ${sub.en}`;
+      document.getElementById("stats").innerHTML = `
+        <span class="pill">📘 ${(sub.lectures||[]).length} ملازم</span>
+        <span class="pill">📝 ${(sub.summaries||[]).length} ملخصات</span>
+        <span class="pill">🧠 ${(sub.mindmaps||[]).length} مخططات</span>
+        <span class="pill">❓ ${(sub.quizzes||[]).length} كويزات</span>
+      `;
+
+      const content = document.getElementById("content");
+      content.innerHTML = "";
+
+      if (currentSection === "quizzes") {
+        const quizzes = sub.quizzes || [];
+        if (!quizzes.length) {
+          content.innerHTML = `<div class="empty">لا توجد كويزات مضافة لهذه المادة بعد.</div>`;
+          return;
+        }
+        quizzes.forEach(quiz => {
+          const card = document.createElement("div");
+          card.className = "quiz-card";
+          const answered = new Map();
+          const head = document.createElement("div");
+          head.className = "quiz-head";
+          const title = document.createElement("h3");
+          title.textContent = quiz.title;
+          const scoreTag = document.createElement("span");
+          scoreTag.className = "score-tag";
+          scoreTag.textContent = `0 / ${(quiz.questions||[]).length}`;
+          head.append(title, scoreTag);
+          card.appendChild(head);
+
+          (quiz.questions || []).forEach((item, qIdx) => {
+            const qb = document.createElement("div");
+            qb.className = "q-block";
+            const qt = document.createElement("div");
+            qt.className = "q-text";
+            qt.textContent = `${qIdx + 1}. ${item.q}`;
+            qb.appendChild(qt);
+
+            item.options.forEach((optText, oIdx) => {
+              const ob = document.createElement("button");
+              ob.className = "opt-btn";
+              ob.textContent = optText;
+              ob.onclick = () => {
+                qb.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("ok", "err"));
+                if (oIdx === item.answer) {
+                  ob.classList.add("ok");
+                  answered.set(qIdx, 1);
+                } else {
+                  ob.classList.add("err");
+                  qb.querySelectorAll(".opt-btn")[item.answer].classList.add("ok");
+                  answered.set(qIdx, 0);
+                }
+                let total = 0;
+                answered.forEach(v => total += v);
+                scoreTag.textContent = `${total} / ${quiz.questions.length}`;
+              };
+              qb.appendChild(ob);
+            });
+            card.appendChild(qb);
+          });
+          content.appendChild(card);
+        });
+        return;
+      }
+
+      const list = sub[currentSection] || [];
+      if (!list.length) {
+        content.innerHTML = `<div class="empty">لا توجد ملفات في هذا القسم حالياً. تگدرين تضيفين من تبويب (➕ إضافة).</div>`;
+        return;
+      }
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        const span = document.createElement("div");
+        span.className = "item-title";
+        span.textContent = item.title;
+        const a = document.createElement("a");
+        a.className = "open-btn";
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "فتح الملف";
+        card.append(span, a);
+        content.appendChild(card);
+      });
+    }
+
+    // Bottom Navigation
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.view).classList.add("active");
+      };
+    });
+
+    // Study Timer (50 min)
+    let secondsLeft = 50 * 60;
+    let timerId = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }
+    document.getElementById("btn-start").onclick = () => {
+      if (timerId) return;
+      timerId = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerId);
+          timerId = null;
+          alert("عاشت إيدج! خلصت جلسة الدراسة 🎉");
+        }
+      }, 1000);
+    };
+    document.getElementById("btn-pause").onclick = () => {
+      clearInterval(timerId);
+      timerId = null;
+    };
+    document.getElementById("btn-50").onclick = () => {
+      clearInterval(timerId); timerId = null; secondsLeft = 50 * 60; updateTimerUI();
+    };
+    document.getElementById("btn-10").onclick = () => {
+      clearInterval(timerId); timerId = null; secondsLeft = 10 * 60; updateTimerUI();
+    };
+
+    // Add item
+    document.getElementById("btn-add-save").onclick = () => {
+      const subId = document.getElementById("add-subject").value;
+      const sec = document.getElementById("add-section").value;
+      const title = document.getElementById("add-title").value.trim();
+      const url = document.getElementById("add-url").value.trim();
+      const msg = document.getElementById("add-msg");
+      if (!title || !url) {
+        msg.style.color = "var(--err)";
+        msg.textContent = "اكتبي العنوان والرابط أولاً.";
+        return;
+      }
+      const sub = APP_DATA.find(s => s.id === subId);
+      if (sub) {
+        sub[sec].push({ title, url });
+        saveData(APP_DATA);
+        document.getElementById("add-title").value = "";
+        document.getElementById("add-url").value = "";
+        msg.style.color = "var(--ok)";
+        msg.textContent = "تم الحفظ بنجاح!";
+        renderContent();
+      }
+    };
+
+    document.getElementById("btn-reset-data").onclick = () => {
+      localStorage.removeItem(DATA_VERSION);
+      APP_DATA = loadData();
+      renderSubjects();
+      renderContent();
+      const msg = document.getElementById("add-msg");
+      msg.style.color = "var(--ok)";
+      msg.textContent = "تم تحديث واستعادة البيانات الافتراضية.";
+    };
+
+    renderSubjects();
+    renderSecTabs();
+    renderContent();
+    updateTimerUI();
+  </script>
+</body>
+</html>
